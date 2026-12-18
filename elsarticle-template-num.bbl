@@ -1,0 +1,98 @@
+\begin{thebibliography}{10}
+\expandafter\ifx\csname url\endcsname\relax
+  \def\url#1{\texttt{#1}}\fi
+\expandafter\ifx\csname urlprefix\endcsname\relax\def\urlprefix{URL }\fi
+\expandafter\ifx\csname href\endcsname\relax
+  \def\href#1#2{#2} \def\path#1{#1}\fi
+
+\bibitem{schuld2019quantum}
+M.~Schuld, N.~Killoran, Quantum machine learning in feature {H}ilbert spaces, Physical Review Letters 122~(4) (2019) 040502.
+\newblock \href {https://doi.org/10.1103/PhysRevLett.122.040502} {\path{doi:10.1103/PhysRevLett.122.040502}}.
+
+\bibitem{havlicek2019supervised}
+V.~Havl{\'\i}{\v{c}}ek, A.~D. C{\'o}rcoles, K.~Temme, A.~W. Harrow, A.~Kandala, J.~M. Chow, J.~M. Gambetta, Supervised learning with quantum-enhanced feature spaces, Nature 567~(7747) (2019) 209--212.
+\newblock \href {https://doi.org/10.1038/s41586-019-0980-2} {\path{doi:10.1038/s41586-019-0980-2}}.
+
+\bibitem{ng2001spectral}
+A.~Ng, M.~Jordan, Y.~Weiss, \href{https://proceedings.neurips.cc/paper_files/paper/2001/hash/801272ee79cfde7fa5960571fee36b9b-Abstract.html}{On spectral clustering: Analysis and an algorithm}, in: Advances in Neural Information Processing Systems, Vol.~14, 2001, pp. 849--856.
+\newline\urlprefix\url{https://proceedings.neurips.cc/paper_files/paper/2001/hash/801272ee79cfde7fa5960571fee36b9b-Abstract.html}
+
+\bibitem{von2007tutorial}
+U.~von Luxburg, A tutorial on spectral clustering, Statistics and Computing 17~(4) (2007) 395--416.
+\newblock \href {https://doi.org/10.1007/s11222-007-9033-z} {\path{doi:10.1007/s11222-007-9033-z}}.
+
+\bibitem{zhuang2011unsupervised}
+J.~Zhuang, J.~Wang, S.~C.~H. Hoi, X.~Lan, \href{https://proceedings.mlr.press/v20/zhuang11.html}{Unsupervised multiple kernel learning}, in: Proceedings of the 3rd Asian Conference on Machine Learning, Vol.~20 of Proceedings of Machine Learning Research, PMLR, 2011, pp. 129--144.
+\newline\urlprefix\url{https://proceedings.mlr.press/v20/zhuang11.html}
+
+\bibitem{jaderberg2022self}
+B.~Jaderberg, L.~W. Anderson, W.~Xie, S.~Albanie, M.~Kiffner, D.~Jaksch, Quantum self-supervised learning, Quantum Science and Technology 7~(3) (2022) 035005.
+\newblock \href {https://doi.org/10.1088/2058-9565/ac6825} {\path{doi:10.1088/2058-9565/ac6825}}.
+
+\bibitem{yu2024qusl}
+L.-H. Yu, X.-Y. Li, G.~Chen, Q.-S. Zhu, H.~Li, G.-W. Yang, {QUSL}: Quantum unsupervised image similarity learning with enhanced performance, Expert Systems with Applications 258 (2024) 125112.
+\newblock \href {https://doi.org/10.1016/j.eswa.2024.125112} {\path{doi:10.1016/j.eswa.2024.125112}}.
+
+\bibitem{silver2023sliq}
+D.~Silver, T.~Patel, A.~Ranjan, H.~Gandhi, W.~Cutler, D.~Tiwari, {SLIQ}: Quantum image similarity networks on noisy quantum computers, in: Proceedings of the AAAI Conference on Artificial Intelligence, Vol.~37, 2023, pp. 9846--9854.
+\newblock \href {https://doi.org/10.1609/aaai.v37i8.26175} {\path{doi:10.1609/aaai.v37i8.26175}}.
+
+\bibitem{barbosa2026fault}
+K.~Dalla Riva Cucco~Barbosa, E.~Flores, B.~Guterres, S.~Silva~da Costa~Botelho, M.~Rita~Pias, \href{https://doi.org/10.5281/zenodo.20805908}{Unsupervised quantum kernels for one-class fault detection in industrial time series}, Zenodo (Jun. 2026).
+\newblock \href {https://doi.org/10.5281/zenodo.20805908} {\path{doi:10.5281/zenodo.20805908}}.
+\newline\urlprefix\url{https://doi.org/10.5281/zenodo.20805908}
+
+\bibitem{roweis2000nonlinear}
+S.~T. Roweis, L.~K. Saul, Nonlinear dimensionality reduction by locally linear embedding, Science 290~(5500) (2000) 2323--2326.
+\newblock \href {https://doi.org/10.1126/science.290.5500.2323} {\path{doi:10.1126/science.290.5500.2323}}.
+
+\bibitem{tenenbaum2000global}
+J.~B. Tenenbaum, V.~de~Silva, J.~C. Langford, A global geometric framework for nonlinear dimensionality reduction, Science 290~(5500) (2000) 2319--2323.
+\newblock \href {https://doi.org/10.1126/science.290.5500.2319} {\path{doi:10.1126/science.290.5500.2319}}.
+
+\bibitem{hubregtsen2022training}
+T.~Hubregtsen, D.~Wierichs, E.~Gil-Fuster, P.-J. H.~S. Derks, P.~K. Faehrmann, J.~J. Meyer, Training quantum embedding kernels on near-term quantum computers, Physical Review A 106~(4) (2022) 042431.
+\newblock \href {https://doi.org/10.1103/PhysRevA.106.042431} {\path{doi:10.1103/PhysRevA.106.042431}}.
+
+\bibitem{kubler2021inductive}
+J.~M. K{\"u}bler, S.~Buchholz, B.~Sch{\"o}lkopf, \href{https://proceedings.neurips.cc/paper/2021/hash/69adc1e107f7f7d035d7baf04342e1ca-Abstract.html}{The inductive bias of quantum kernels}, in: Advances in Neural Information Processing Systems, Vol.~34, 2021, pp. 12661--12673.
+\newline\urlprefix\url{https://proceedings.neurips.cc/paper/2021/hash/69adc1e107f7f7d035d7baf04342e1ca-Abstract.html}
+
+\bibitem{slabbert2026quantum}
+D.~Slabbert, D.~Brand, F.~Petruccione, Quantum spectral clustering: Comparing parameterized and neuromorphic quantum kernels, APL Quantum 3~(2) (2026) 026106.
+\newblock \href {https://doi.org/10.1063/5.0291037} {\path{doi:10.1063/5.0291037}}.
+
+\bibitem{salehi2026unsupervised}
+R.~Salehi, A.~W. Malik, K.~Luu, S.~U. Khan, Unsupervised quantum machine learning using one clean qubit, in: Quantum Computing, Communication, and Simulation VI, Vol. 13919 of Proceedings of SPIE, SPIE, 2026, p. 1391917.
+\newblock \href {https://doi.org/10.1117/12.3089537} {\path{doi:10.1117/12.3089537}}.
+
+\bibitem{metz2022training}
+N.~Metz, \href{https://publikationen.bibliothek.kit.edu/1000148603}{Training quantum kernels for clustering algorithms}, Master's thesis, Karlsruhe Institute of Technology ({KIT}) (2022).
+\newblock \href {https://doi.org/10.5445/IR/1000148603} {\path{doi:10.5445/IR/1000148603}}.
+\newline\urlprefix\url{https://publikationen.bibliothek.kit.edu/1000148603}
+
+\bibitem{schuld2019evaluating}
+M.~Schuld, V.~Bergholm, C.~Gogolin, J.~Izaac, N.~Killoran, Evaluating analytic gradients on quantum hardware, Physical Review A 99~(3) (2019) 032331.
+\newblock \href {https://doi.org/10.1103/PhysRevA.99.032331} {\path{doi:10.1103/PhysRevA.99.032331}}.
+
+\bibitem{dua2019uci}
+D.~Dua, C.~Graff, \href{https://archive.ics.uci.edu}{{UCI} machine learning repository} (2019).
+\newline\urlprefix\url{https://archive.ics.uci.edu}
+
+\bibitem{bergholm2018pennylane}
+V.~Bergholm, J.~Izaac, M.~Schuld, C.~Gogolin, M.~S. Alam, S.~Ahmed, J.~M. Arrazola, C.~Blank, A.~Delgado, S.~Jahangiri, et~al., \href{https://arxiv.org/abs/1811.04968}{{P}enny{L}ane: Automatic differentiation of hybrid quantum-classical computations}, arXiv preprint arXiv:1811.04968 (2018).
+\newline\urlprefix\url{https://arxiv.org/abs/1811.04968}
+
+\bibitem{hubert1985comparing}
+L.~Hubert, P.~Arabie, Comparing partitions, Journal of Classification 2~(1) (1985) 193--218.
+\newblock \href {https://doi.org/10.1007/BF01908075} {\path{doi:10.1007/BF01908075}}.
+
+\bibitem{demsar2006statistical}
+J.~Dem{\v{s}}ar, \href{https://www.jmlr.org/papers/v7/demsar06a.html}{Statistical comparisons of classifiers over multiple data sets}, Journal of Machine Learning Research 7 (2006) 1--30.
+\newline\urlprefix\url{https://www.jmlr.org/papers/v7/demsar06a.html}
+
+\bibitem{williams2001using}
+C.~Williams, M.~Seeger, \href{https://proceedings.neurips.cc/paper/2000/file/19de10adbaa1b2ee13f77f679fa1483a-Paper.pdf}{Using the {N}ystr{\"o}m method to speed up kernel machines}, in: Advances in Neural Information Processing Systems, Vol.~13, 2001, pp. 682--688.
+\newline\urlprefix\url{https://proceedings.neurips.cc/paper/2000/file/19de10adbaa1b2ee13f77f679fa1483a-Paper.pdf}
+
+\end{thebibliography}

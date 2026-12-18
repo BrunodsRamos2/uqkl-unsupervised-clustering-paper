@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{\texttt{UQKL} minus \texttt{MLP}: 16 paired dataset means, 30 seeds per mean. $\Delta$: mean ARI difference; CI: marginal 95\% paired-bootstrap confidence interval. Separate Holm family of two contrasts. $^{*}p_H<0.05$, $^{**}p_H<0.01$, $^{***}p_H<0.001$; $p_H$ is Holm-adjusted.}
+\label{tab:matched-mlp-contrasts}
+\TableFont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr}
+\toprule
+Geometry & $\Delta$ ARI & 95\% CI & $p_H$ \\
+\midrule
+Euclidean & +0.067 & [+0.022, +0.116] & ${0.00629}^{**}$ \\
+Geodesic & +0.149 & [+0.053, +0.283] & ${0.00537}^{**}$ \\
+\bottomrule
+\end{tabular*}
+\end{table}

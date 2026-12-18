@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\caption{Mean adjusted Rand index (ARI) over 30 consecutive random seeds, ordered from best to worst mean rank (rank 1 is best). \texttt{KM}: \texttt{Kernel K-Means}; \texttt{SpecGeo}, \texttt{SpecKNN}, \texttt{SpecRBF}: spectral clustering with geodesic, kNN, and RBF affinities; \texttt{UMKL}: classical unsupervised multiple kernel learning; \texttt{UQKL-Geo/Euc}: proposed geodesic and Euclidean variants. Bold indicates the highest mean ARI per dataset; shaded cells mark \texttt{UQKL} entries that pass paired within-dataset Wilcoxon TOST equivalence ($\Delta = \pm 0.05$ ARI, $p_{\mathrm{Holm}} < 0.05$) against the dataset's best classical baseline. Macro mean weights all 16 datasets equally.}
+\label{tab:benchmark}
+\TableFont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr}
+\toprule
+Dataset & \texttt{KM} & \texttt{SpecGeo} & \texttt{UQKL-Geo} & \texttt{UQKL-Euc} & \texttt{SpecKNN} & \texttt{SpecRBF} & \texttt{UMKL} \\
+\midrule
+Moons & 0.517 & 0.934 & 0.916 & 0.552 & 0.237 & 0.515 & \textbf{1.000} \\
+Circles & -0.005 & 0.980 & \cellcolor{blue!10}0.933 & -0.004 & 0.822 & -0.005 & \textbf{1.000} \\
+Blobs & \textbf{0.894} & 0.880 & \cellcolor{blue!10}0.885 & \cellcolor{blue!10}0.883 & 0.836 & 0.882 & 0.872 \\
+Three Circles & -0.009 & 0.312 & 0.399 & 0.222 & \textbf{0.913} & -0.010 & 0.864 \\
+Pinwheel & 0.955 & 0.750 & 0.655 & 0.755 & 0.535 & 0.902 & \textbf{0.964} \\
+Varied & 0.780 & 0.753 & 0.753 & 0.757 & \textbf{0.814} & 0.741 & 0.641 \\
+Iris & 0.716 & 0.745 & 0.720 & 0.714 & \textbf{0.786} & 0.669 & 0.507 \\
+Wine & \textbf{0.912} & 0.895 & 0.811 & 0.816 & 0.849 & \textbf{0.912} & 0.895 \\
+Breast Cancer & \textbf{0.606} & 0.605 & 0.439 & 0.384 & 0.545 & 0.481 & 0.004 \\
+Digits & \textbf{0.471} & 0.431 & 0.393 & 0.386 & 0.440 & 0.397 & 0.242 \\
+Sonar & 0.007 & 0.014 & \cellcolor{blue!10}0.024 & \cellcolor{blue!10}\textbf{0.033} & 0.005 & 0.014 & -0.002 \\
+Vehicle & 0.078 & 0.077 & \cellcolor{blue!10}\textbf{0.089} & \cellcolor{blue!10}0.087 & 0.083 & 0.067 & 0.073 \\
+Glass & 0.207 & 0.187 & \cellcolor{blue!10}0.202 & \cellcolor{blue!10}\textbf{0.208} & 0.161 & 0.159 & 0.103 \\
+Ecoli & 0.405 & 0.413 & 0.395 & 0.401 & 0.367 & 0.347 & \textbf{0.426} \\
+Ionosphere & \textbf{0.157} & 0.083 & 0.120 & \cellcolor{blue!10}0.130 & 0.089 & 0.132 & -0.033 \\
+Parkinsons & 0.052 & 0.134 & 0.200 & 0.236 & -0.001 & \textbf{0.303} & 0.084 \\
+\midrule
+Macro mean & 0.422 & \textbf{0.512} & 0.496 & 0.410 & 0.468 & 0.407 & 0.477 \\
+Mean rank  & \textbf{3.219} & 3.625 & 3.688 & 3.750 & 4.375 & 4.656 & 4.688 \\
+\bottomrule
+\end{tabular*}
+\end{table}

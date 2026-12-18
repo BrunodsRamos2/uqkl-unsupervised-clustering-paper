@@ -1,0 +1,43 @@
+\begin{table}[htbp]
+\centering
+\caption{Paired ARI differences: first condition minus second; 30 paired seeds per dataset. CI: marginal 95\% paired-bootstrap confidence interval. Holm family: 30 contrasts. $^{*}p_H<0.05$, $^{**}p_H<0.01$, $^{***}p_H<0.001$; $p_H$ is Holm-adjusted.}
+\label{tab:ablation-contrasts}
+\TableFont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrr}
+\toprule
+Dataset & Contrast & $\Delta$ ARI & 95\% CI & $p_H$ \\
+\midrule
+Breast Cancer & \texttt{Full-Euc} vs \texttt{Untrained} & +0.101 & [+0.039, +0.166] & $0.251$ \\
+Breast Cancer & \texttt{Full-Euc} vs \texttt{Rec} & +0.053 & [-0.003, +0.114] & $1$ \\
+Breast Cancer & \texttt{Full-Euc} vs \texttt{Dist-Euc} & +0.078 & [+0.022, +0.137] & $0.796$ \\
+Breast Cancer & \texttt{Full-Geo} vs \texttt{Untrained} & +0.156 & [+0.086, +0.231] & ${0.015}^{*}$ \\
+Breast Cancer & \texttt{Full-Geo} vs \texttt{Rec} & +0.109 & [+0.040, +0.186] & $0.251$ \\
+Breast Cancer & \texttt{Full-Geo} vs \texttt{Dist-Geo} & +0.112 & [+0.045, +0.185] & $0.287$ \\
+Circles & \texttt{Full-Euc} vs \texttt{Untrained} & -0.034 & [-0.055, -0.017] & ${3.93\times10^{-6}}^{***}$ \\
+Circles & \texttt{Full-Euc} vs \texttt{Rec} & -0.034 & [-0.055, -0.017] & ${3.93\times10^{-6}}^{***}$ \\
+Circles & \texttt{Full-Euc} vs \texttt{Dist-Euc} & +0.000 & [-0.000, +0.000] & $1$ \\
+Circles & \texttt{Full-Geo} vs \texttt{Untrained} & +0.903 & [+0.802, +0.978] & ${2.61\times10^{-7}}^{***}$ \\
+Circles & \texttt{Full-Geo} vs \texttt{Rec} & +0.903 & [+0.802, +0.978] & ${2.61\times10^{-7}}^{***}$ \\
+Circles & \texttt{Full-Geo} vs \texttt{Dist-Geo} & -0.000 & [-0.000, +0.000] & $1$ \\
+Digits & \texttt{Full-Euc} vs \texttt{Untrained} & +0.018 & [-0.000, +0.036] & $1$ \\
+Digits & \texttt{Full-Euc} vs \texttt{Rec} & +0.023 & [+0.003, +0.043] & $0.449$ \\
+Digits & \texttt{Full-Euc} vs \texttt{Dist-Euc} & -0.007 & [-0.018, +0.003] & $1$ \\
+Digits & \texttt{Full-Geo} vs \texttt{Untrained} & +0.024 & [+0.003, +0.046] & $0.763$ \\
+Digits & \texttt{Full-Geo} vs \texttt{Rec} & +0.030 & [+0.007, +0.053] & $0.411$ \\
+Digits & \texttt{Full-Geo} vs \texttt{Dist-Geo} & +0.001 & [-0.009, +0.011] & $1$ \\
+Moons & \texttt{Full-Euc} vs \texttt{Untrained} & +0.339 & [+0.266, +0.409] & ${6.78\times10^{-7}}^{***}$ \\
+Moons & \texttt{Full-Euc} vs \texttt{Rec} & +0.330 & [+0.257, +0.399] & ${8.85\times10^{-7}}^{***}$ \\
+Moons & \texttt{Full-Euc} vs \texttt{Dist-Euc} & -0.002 & [-0.010, +0.005] & $1$ \\
+Moons & \texttt{Full-Geo} vs \texttt{Untrained} & +0.703 & [+0.622, +0.781] & ${5.59\times10^{-8}}^{***}$ \\
+Moons & \texttt{Full-Geo} vs \texttt{Rec} & +0.694 & [+0.608, +0.776] & ${5.59\times10^{-8}}^{***}$ \\
+Moons & \texttt{Full-Geo} vs \texttt{Dist-Geo} & +0.000 & [+0.000, +0.000] & $1$ \\
+Wine & \texttt{Full-Euc} vs \texttt{Untrained} & +0.048 & [+0.021, +0.076] & ${0.0183}^{*}$ \\
+Wine & \texttt{Full-Euc} vs \texttt{Rec} & +0.055 & [+0.027, +0.083] & ${0.0158}^{*}$ \\
+Wine & \texttt{Full-Euc} vs \texttt{Dist-Euc} & -0.001 & [-0.014, +0.013] & $1$ \\
+Wine & \texttt{Full-Geo} vs \texttt{Untrained} & +0.043 & [+0.019, +0.070] & ${0.0232}^{*}$ \\
+Wine & \texttt{Full-Geo} vs \texttt{Rec} & +0.050 & [+0.025, +0.078] & ${0.0104}^{*}$ \\
+Wine & \texttt{Full-Geo} vs \texttt{Dist-Geo} & +0.003 & [-0.007, +0.013] & $1$ \\
+\bottomrule
+\end{tabular*}
+\end{table}

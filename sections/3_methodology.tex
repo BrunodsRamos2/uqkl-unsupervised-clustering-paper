@@ -1,0 +1,150 @@
+\section{Proposed framework}
+\label{sec:methodology}
+The proposed framework adapts the parameters $\theta$ of a quantum fidelity kernel using geometric criteria computed directly from an unlabeled dataset $X = (x_1,\ldots,x_N)^\top \in \mathbb{R}^{N\times d}$. The approach proceeds through four integrated stages: (1) extracting fixed classical geometric structures from $X$, including local neighborhood masks and pairwise distance matrices; (2) defining a parameterized quantum fidelity kernel via a layered variational circuit; (3) optimizing circuit parameters by minimizing a continuous geometric objective without intermediate discrete assignments; and (4) partitioning the observations by executing classical spectral clustering on the final learned kernel matrix with a requested cluster count $c$. Figure~\ref{fig:pipeline} illustrates this four-stage workflow.
+
+\begin{figure}[htbp]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    font=\small,
+    >=Stealth,
+    node distance=6mm and 7mm,
+    stage/.style={
+        rectangle, rounded corners=3pt, draw=black!70, line width=0.6pt,
+        align=center, inner sep=6pt, text width=3.4cm, minimum height=2.55cm
+    },
+    s1/.style={stage, fill=green!6},
+    s2/.style={stage, fill=blue!6},
+    s3/.style={stage, fill=orange!8},
+    s4/.style={stage, fill=gray!8},
+    inputbox/.style={
+        rectangle, rounded corners=2pt, draw=black!60, dashed, fill=white,
+        align=center, inner sep=4pt, font=\footnotesize
+    },
+    arrow/.style={->, line width=0.75pt, draw=black!75},
+    looparrow/.style={->, line width=0.8pt, draw=blue!65!black}
+]
+
+% Input node above Stage 1
+\node[inputbox] (input) {Unlabeled data $X \in \mathbb{R}^{N \times d}$\\(no labels or $c$ used in stages 1--3)};
+
+% Four horizontal stages
+\node[s1, below=5mm of input] (st1) {
+    \textbf{1. Fixed Geometry}\\[3pt]
+    {\footnotesize
+    $b$-NN mask $B$ ($b=5$)\\
+    Euclidean $\|x_i-x_j\|_2^2$ or\\
+    geodesic $d_G(i,j)^2$\\
+    Normalize once to $\overline{M}$
+    }
+};
+
+\node[s2, right=of st1] (st2) {
+    \textbf{2. Quantum Kernel}\\[3pt]
+    {\footnotesize
+    $q$ qubits, $L$ layers\\
+    $R_Y, R_Z$ + circular CNOT\\
+    Prepare states $S(\theta)$\\
+    $K(\theta) = |S S^\dagger|^{\circ 2}$
+    }
+};
+
+\node[s3, right=of st2] (st3) {
+    \textbf{3. Continuous Opt.}\\[3pt]
+    {\footnotesize
+    $W(\theta)$ from $B, K(\theta)$\\
+    $J = J_{\rm rec} + \gamma J_{\rm dist}$\\
+    Adam ($\lambda=0.01$)\\
+    Select $\theta_\star = \arg\min J$
+    }
+};
+
+\node[s4, right=of st3] (st4) {
+    \textbf{4. Spectral Cluster}\\[3pt]
+    {\footnotesize
+    $K_\star = K(\theta_\star)$\\
+    $\mathcal{L}_{\rm sym} = I - D_\star^{-1/2} A_\star D_\star^{-1/2}$\\
+    $c$ eigenvectors + K-Means\\
+    External eval (ARI, NMI)
+    }
+};
+
+% Main flow arrows
+\draw[arrow] (input) -- (st1);
+\draw[arrow] (st1) -- node[above, font=\scriptsize] {$B,\overline{M}$} (st2);
+\draw[arrow] (st2) -- node[above, font=\scriptsize] {$K(\theta)$} (st3);
+\draw[arrow] (st3) -- node[above, font=\scriptsize] {$K_\star$} (st4);
+
+% Direct connection from Stage 1 to Stage 3 (fixed geometry feeds loss)
+\draw[arrow, dashed, black!60] (st1.south) -- ++(0,-4.5mm) -| node[pos=0.25, below, font=\scriptsize] {fixed $B, \overline{M}$ enter $J_{\rm rec}, J_{\rm dist}$} (st3.south);
+
+% Training feedback loop from Stage 3 to Stage 2
+\draw[looparrow] (st3.north) -- ++(0,5mm) -| node[pos=0.25, above, font=\scriptsize, text=blue!65!black] {gradient update $\theta \leftarrow \theta - \eta \nabla_\theta J(\theta)$} (st2.north);
+
+\end{tikzpicture}%
+}
+\caption{Four-stage \methodname\ pipeline. Stage~1 extracts fixed neighborhood masks $B$ and normalized distances $\overline{M}$ from unlabeled data $X$. Stages~2 and~3 iteratively optimize the variational fidelity kernel $K(\theta)$ via continuous geometric objectives ($J_{\rm rec}$ and $J_{\rm dist}$) without intermediate discrete clustering. Stage~4 passes the checkpointed kernel $K_\star$ to classical normalized spectral clustering for $c$ clusters, with ground-truth labels used solely for post-hoc evaluation.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Quantum fidelity kernel}
+Let $X=(x_1,\ldots,x_N)^\top\in\mathbb{R}^{N\times d}$ be the preprocessed observations. A parameterized quantum circuit with $q$ qubits prepares quantum states $|\psi_i(\theta)\rangle=U(x_i;\theta)|0\rangle^{\otimes q}$ parameterized by a weight tensor $\theta \in \mathbb{R}^{L \times q \times 3}$. The resulting quantum fidelity kernel matrix $K(\theta) \in \mathbb{R}^{N \times N}$ is defined by pairwise state fidelities:
+\begin{equation}
+ K_{ij}(\theta)=|\langle\psi_i(\theta)|\psi_j(\theta)\rangle|^2.
+ \label{eq:kernel}
+\end{equation}
+For normalized pure quantum states, $K(\theta)$ is symmetric with unit diagonal and positive semidefinite: it corresponds to the Gram matrix of the density operators $|\psi_i(\theta)\rangle\langle\psi_i(\theta)|$ under the Hilbert--Schmidt inner product.
+
+The circuit adopts a layered data re-uploading architecture \cite{hubregtsen2022training}. Each of the $L$ layers applies single-qubit rotations on qubit $r \in \{0,\ldots,q-1\}$:
+\begin{equation}
+ R_Y(\theta_{\ell r0}x_{i,r\bmod d}+\theta_{\ell r1}),\qquad
+ R_Z(\theta_{\ell r2}x_{i,r\bmod d}),
+ \label{eq:circuit-rotations}
+\end{equation}
+followed, for $q>1$, by a circular entangling layer of sequential CNOT gates from qubit $r$ to $(r+1)\bmod q$. Here, $\ell \in \{0,\ldots,L-1\}$ indexes the layer; $x_{i,r\bmod d}$ denotes the $(r\bmod d)$-th coordinate of sample $x_i$, cycling through input coordinates when the qubit count exceeds feature dimension ($q>d$); $\theta_{\ell r0}$ and $\theta_{\ell r2}$ represent trainable input-scaling weights; and $\theta_{\ell r1}$ acts as a trainable rotation bias angle. The total parameter count is $P=3qL$. Repeated data re-uploading across layers $L$ enables non-linear feature maps, with depth $L$ governing expressive capacity.
+
+\subsection{Local reconstruction and global geometry}
+Let $B \in \{0,1\}^{N \times N}$ denote the binary directed $b$-nearest-neighbor adjacency matrix, where $B_{ij}=1$ when observation $j$ is among the $b$ nearest Euclidean neighbors of observation $i$ (excluding $i$ itself), and $B_{ij}=0$ otherwise. The mask $B$ is fixed prior to training. Using $B$ and the instantaneous fidelity kernel $K(\theta)$, we define the row-normalized local reconstruction weights:
+\begin{equation}
+ W_{ij}(\theta)=\frac{B_{ij}K_{ij}(\theta)}{\sum_t B_{it}K_{it}(\theta)+\epsilon},\qquad
+ J_{\rm rec}(\theta)=\frac1N\sum_i\left\|x_i-\sum_jW_{ij}(\theta)x_j\right\|_2^2,
+ \label{eq:rec}
+\end{equation}
+where $\epsilon=10^{-8}$. The nonnegative weights are approximately row-stochastic; the numerical stabilizer prevents an exact unit row sum. Reconstruction measures how well each observation can be represented by its local neighbors, without explicitly rewarding a particular global partition.
+
+To complement local reconstruction, we penalize affinities between geometrically distant observations across the entire dataset. In the basic Euclidean formulation, \methodeuc, the pairwise distance matrix is $M_{ij}=\|x_i-x_j\|_2^2$. The normalized distances $\overline{M}$ and global distortion penalty are defined as
+\begin{equation}
+ \overline M=\frac{M}{\max_{i,j}M_{ij}+\epsilon},\qquad
+ J_{\rm dist}(\theta)=\frac1{N^2}\sum_{i,j}K_{ij}(\theta)\overline M_{ij}.
+ \label{eq:dist}
+\end{equation}
+Unlike local reconstruction, $J_{\rm dist}(\theta)$ sums over all pairs $(i,j)$, suppressing kernel affinities between mutually distant points. The full reference training loss combines both geometric terms:
+\begin{equation}
+ J(\theta)=J_{\rm rec}(\theta)+\gamma J_{\rm dist}(\theta),\qquad \gamma\geq0,
+ \label{eq:full}
+\end{equation}
+where $\gamma$ is a trade-off hyperparameter balancing local reconstruction and global distortion. In addition to the full objective (\texttt{Full}), the objective family includes \texttt{Rec-Only} ($J_{\rm rec}$) and \texttt{Dist-Only} ($\gamma J_{\rm dist}$).
+
+Averages and distance scaling determine the relative magnitudes of the terms; $\gamma$ controls their trade-off. Scaling does not make its effect invariant across datasets or circuit families.
+
+\subsection{Geodesic extension}
+The extension, \methodgeo, replaces the squared Euclidean distances in Eq.~\ref{eq:dist} with $M_{ij}=d_G(i,j)^2$. Here $d_G$ is the shortest-path distance on the Euclidean $b$-nearest-neighbor graph, treated as undirected for path computation. Infinite distances in a disconnected graph are replaced by twice the largest finite path distance before squaring and maximum normalization. Because this convention assigns disconnected pairs the maximum normalized squared distance ($\overline{M}_{ij}=1$, corresponding to $4 d_{\max,\text{finite}}^2$), $J_{\rm dist}(\theta)$ imposes the strongest possible penalty against positive fidelity between disconnected components, encoding strong prior cluster separation directly into the fixed distance matrix. The local reconstruction mask and training procedure remain unchanged, so \methodgeo\ measures circuit adaptation under this geometric prior rather than attributing all separation to quantum training.
+
+\subsection{Relation to classical \texttt{UMKL}}
+Classical \texttt{UMKL} searches convex combinations of base kernels and updates local bases \cite{zhuang2011unsupervised}. Its implemented objective uses unnormalized local reconstruction and a local distortion penalty. Our formulation instead uses a fidelity-kernel family, fixed Euclidean neighborhoods, normalized reconstruction and global distortion. These are methodological changes, not an algebraic equivalence. The component ablation tests the incremental effect of adding each term under this formulation; it does not separately identify the effects of normalization, locality and fixed versus moving bases.
+
+\subsection{Training, checkpointing and spectral clustering}
+Parameters are initialized independently from a zero-mean Gaussian distribution with standard deviation $\sigma_0 = 0.5$, i.e., $\theta_{\ell rm} \sim \mathcal{N}(0, 0.5^2)$ in tensor shape $(L,q,3)$, and optimized via Adam. Coupled weight decay $\lambda = 0.01$ acts on the parameter updates.
+
+Training evaluates the initial state $\theta_0$ and all post-update checkpoints, selecting the parameter set $\theta_\star$ that achieves the lowest value of the active objective $J(\theta)$. Early stopping monitors objective progress with patience $p=25$, resetting when loss reduction exceeds $\max(10^{-8}, 10^{-4}|R|)$ relative to reference loss $R$. Neither ground-truth labels nor the target cluster count $c$ enter parameter updates or checkpoint selection.
+
+Following training, the optimal kernel $K_\star = K(\theta_\star)$ is supplied to classical normalized spectral clustering \cite{ng2001spectral,von2007tutorial}. Setting $A_\star=K_\star-\operatorname{diag}(K_\star)$ and $D_\star=\operatorname{diag}(\sum_j A_{\star,ij})$, the normalized symmetric Laplacian is
+\begin{equation}
+ \mathcal L_{\rm sym}=I-D_\star^{-1/2}A_\star D_\star^{-1/2}.
+ \label{eq:laplacian}
+\end{equation}
+The spectral embedding uses eigenvectors associated with the $c$ smallest eigenvalues, retaining the first vector, with scikit-learn's degree rescaling before K-Means assignment (ten initializations). $c$ denotes the supplied cluster count, distinct from $b$ neighbors, $q$ qubits and $L$ circuit layers.
+
+Algorithm~\ref{alg:uqkl} summarizes the full-objective training and clustering protocol. All reported gradients use backpropagation through ideal statevector simulation. Parameter-shift rules \cite{schuld2019evaluating} are a possible hardware differentiation route, not the method used in our experiments.
+
+\input{algorithms/uqkl_training.tex}

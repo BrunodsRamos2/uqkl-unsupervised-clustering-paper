@@ -1,0 +1,30 @@
+\begin{table}[htbp]
+\centering
+\caption{Dataset specifications per run. $N$: observations; $D$: original features; $d$: features used after preprocessing; $q$: qubits; $c$: supplied clusters. PCA: principal component analysis (Yes/No). Ecoli samples contain seven or eight classes although $c=8$.}
+\label{tab:datasets}
+\TableFont
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrc}
+\toprule
+Type & Dataset & $N$ & $D$ & $d$ & $q$ & $c$ & PCA \\
+\midrule
+Synthetic & Moons & 200 & 2 & 2 & 2 & 2 & No \\
+Synthetic & Circles & 200 & 2 & 2 & 2 & 2 & No \\
+Synthetic & Blobs & 200 & 2 & 2 & 2 & 3 & No \\
+Synthetic & Three Circles & 198 & 2 & 2 & 2 & 3 & No \\
+Synthetic & Pinwheel & 198 & 2 & 2 & 3 & 3 & No \\
+Synthetic & Varied & 200 & 2 & 2 & 3 & 3 & No \\
+\midrule
+Real & Iris & 150 & 4 & 4 & 4 & 3 & No \\
+Real & Wine & 178 & 13 & 4 & 4 & 3 & Yes \\
+Real & Breast Cancer & 200 & 30 & 4 & 4 & 2 & Yes \\
+Real & Digits & 200 & 64 & 4 & 4 & 10 & Yes \\
+Real & Sonar & 200 & 60 & 4 & 4 & 2 & Yes \\
+Real & Vehicle & 200 & 18 & 4 & 4 & 4 & Yes \\
+Real & Glass & 200 & 9 & 4 & 4 & 6 & Yes \\
+Real & Ecoli & 200 & 7 & 4 & 4 & 8 & Yes \\
+Real & Ionosphere & 200 & 34 & 4 & 4 & 2 & Yes \\
+Real & Parkinsons & 195 & 22 & 4 & 4 & 2 & Yes \\
+\bottomrule
+\end{tabular*}
+\end{table}

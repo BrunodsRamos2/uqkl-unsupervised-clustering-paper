@@ -1,0 +1,43 @@
+\begin{algorithm}[H]
+\caption{Full-objective \texttt{UQKL} training and downstream clustering}
+\label{alg:uqkl}
+\fontsize{10}{11.5}\selectfont
+\begin{algorithmic}[1]
+\REQUIRE Preprocessed $X$, cluster count $c$ (stage 4), geometry choice; $b=5$, $\gamma=1$, $L=10$, $q$; seed; $T=200$, patience $p=25$, $\eta=0.05$, $\lambda=0.01$, $\epsilon=10^{-8}$
+\ENSURE Best evaluated parameters $\theta_\star$, kernel $K_\star$, assignments $\widehat a$
+\STATE \textbf{Stage 1: Fixed classical geometry}
+\STATE Form directed mask $B$ from $b$ Euclidean neighbors, excluding self
+\IF{geodesic variant}
+\STATE Build distance-weighted $b$-NN graph; compute undirected shortest paths (SciPy automatic method)
+\STATE Replace infinite paths by twice the largest finite path; square to form $M$
+\ELSE
+\STATE $M_{ij}\leftarrow\|x_i-x_j\|_2^2$
+\ENDIF
+\STATE $\overline M\leftarrow M/(\max_{ij}M_{ij}+\epsilon)$
+\STATE \textbf{Stage 2: Quantum circuit initialization}
+\STATE Sample $\theta_0\leftarrow0.5\,\mathcal N(0,I)$, shape $(L,q,3)$
+\STATE Initialize Adam moments; $J_\star\leftarrow+\infty$; reference $R\leftarrow\text{unset}$; stale $s\leftarrow0$
+\STATE \textbf{Stage 3: Unsupervised kernel optimization}
+\FOR{$t=0,\ldots,T$}
+\STATE Prepare all states; $K_t\leftarrow|SS^\dagger|^{\circ2}$, constant unit diagonal
+\STATE Compute $W_t$, $J_{\rm rec}$, $J_{\rm dist}$; $J_t\leftarrow J_{\rm rec}+\gamma J_{\rm dist}$
+\IF{$J_t<J_\star$}
+\STATE $(J_\star,\theta_\star)\leftarrow(J_t,\theta_t)$
+\ENDIF
+\IF{$R$ unset or $R-J_t>\max(10^{-8},10^{-4}|R|)$}
+\STATE $R\leftarrow J_t$; $s\leftarrow0$
+\ELSE
+\STATE $s\leftarrow s+1$
+\ENDIF
+\IF{$s\ge p$ or $t=T$}
+\STATE Exit loop
+\ENDIF
+\STATE Backpropagate $g_t\leftarrow\nabla_\theta J_t$ through the ideal simulator
+\STATE Adam step with $\widetilde g_t=g_t+\lambda\theta_t$ before moment estimation
+\ENDFOR
+\STATE \textbf{Stage 4: Classical spectral partitioning}
+\STATE Recompute $K_\star$ at $\theta_\star$; form normalized Laplacian
+\STATE Embed using its $c$ smallest-eigenvalue vectors and library degree rescaling
+\STATE K-Means on embedding (ten starts, supplied seed) yields $\widehat a$
+\end{algorithmic}
+\end{algorithm}

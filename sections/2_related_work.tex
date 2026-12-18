@@ -1,0 +1,51 @@
+\section{Related work}
+\label{sec:related_work}
+\subsection{Manifold learning and classical multiple kernel learning}
+Locally Linear Embedding (LLE) reconstructs observations from their immediate neighbors to preserve local geometry \cite{roweis2000nonlinear}, whereas Isometric Feature Mapping (Isomap) estimates global manifold geometry by calculating shortest-path graph-geodesic distances \cite{tenenbaum2000global}. These classical manifold learning principles motivate two core ingredients of our objective family: local neighborhood reconstruction and global pairwise distance distortion. Once an affinity matrix is established, spectral clustering partitions the data via Laplacian eigenvectors \cite{ng2001spectral,von2007tutorial}.
+
+Classical unsupervised multiple kernel learning (\texttt{UMKL}) learns a weighted combination of predefined base kernels while updating local cluster bases \cite{zhuang2011unsupervised}. Although its search is restricted to the convex hull of a fixed kernel dictionary, its mixture coefficients and bases are iteratively adapted. \texttt{UQKL} instead learns within a parameterized quantum circuit family defining a fidelity kernel, optimizing continuous rotation angles rather than kernel mixture weights. Row-normalized reconstruction, fixed Euclidean neighborhoods, and global all-pairs distortion further distinguish our formulation from original \texttt{UMKL}.
+
+\subsection{Quantum kernels, inductive bias and label-dependent training}
+In quantum machine learning, quantum feature maps encode classical data into Hilbert space states, defining fidelity kernels via state overlaps \cite{schuld2019quantum,havlicek2019supervised}. Hubregtsen et al. optimize embedding kernels using label-dependent alignment with ground-truth target matrices \cite{hubregtsen2022training}. However, K\"ubler et al. show that high expressivity in exponentially large Hilbert spaces does not automatically translate into inductive bias suitable for learning \cite{kubler2021inductive}. This motivates evaluating quantum kernels against well-matched classical baselines under identical experimental conditions.
+
+Slabbert et al. compare parameterized fidelity and neuromorphic kernels within classical spectral clustering \cite{slabbert2026quantum}. Their parameterized branch uses grid search to maximize kernel-target alignment against one-hot ground-truth labels; consequently, an unsupervised downstream partition does not make that kernel-selection procedure label-free. This observation concerns the parameterized branch rather than a requirement that every quantum spectral clustering method use supervised alignment.
+
+\subsection{Unsupervised quantum similarity learning and fixed kernels}
+Beyond label-dependent kernel training, quantum learning from unlabeled data includes self-supervised representation learning by Jaderberg et al. \cite{jaderberg2022self} and image-similarity networks such as SLIQ \cite{silver2023sliq}. SLIQ includes both an unlabeled image protocol and a label-informed protocol. \texttt{UQKL} focuses on learning a fidelity kernel through geometric distortion and reconstruction objectives.
+
+Yu et al. propose QUSL for unsupervised image similarity learning \cite{yu2024qusl}. Their method constructs anchor--positive--negative triplets, generates positive images through perturbation, interweaves image features and uses an evolutionary strategy to search quantum circuit architectures. Our formulation instead optimizes continuous parameters within a specified fidelity-kernel circuit family, using pairwise geometric distortion and optional local reconstruction. The difference concerns the objective, representation and training procedure; their image-similarity results do not provide a matched clustering comparison.
+
+Barbosa et al. evaluate quantum kernels for one-class fault detection in industrial time series \cite{barbosa2026fault}. Their protocol trains on nominal observations and estimates a fixed feature-map kernel using a quantum inversion test before fitting an OC-SVM. Thus the downstream model is learned, while the circuit feature map remains fixed in the evaluated pipeline. \texttt{UQKL} adapts the circuit parameters defining the kernel itself. The tasks and data assumptions also differ: nominal-only anomaly detection is not the same evaluation setting as clustering an unlabeled observed sample. These works motivate distinguishing adaptation of the kernel from fitting a downstream learner with a fixed kernel.
+
+\subsection{Unsupervised quantum clustering and objective differentiability}
+A complementary line of work addresses clustering objectives directly. Salehi et al. investigate entropy-based unsupervised clustering using deterministic quantum computation with one clean qubit (DQC1), combining quantum kernel evaluation with trace-based R\'enyi-2 entropy estimation \cite{salehi2026unsupervised}. This represents an alternative quantum resource and objective to our pure-state fidelity kernel and reconstruction--distortion loss, and its reported synthetic-data scores are not directly comparable to our protocol.
+
+For variational quantum kernels, the choice of unsupervised clustering objective directly governs optimization viability. Classical cluster validity indices---such as the Silhouette coefficient, Davies--Bouldin, or Calinski--Harabasz indices---evaluate partitions produced by discrete hard assignments $a(\theta)$. When an optimization objective evaluates a fixed feature matrix $X$ through discrete cluster assignments $a(\theta)$, infinitesimal variations in circuit parameters $\theta$ that do not alter the discrete assignments leave the score $I(X, a(\theta))$ locally constant. Within such a region its parameter gradient is zero ($\nabla_\theta I(X, a(\theta)) = 0$). This argument depends on evaluating fixed coordinates and hard assignments. A score computed on continuously changing distances or soft assignments defines a different training objective. Metz \cite{metz2022training} empirically examined optimizing Davies--Bouldin and Calinski--Harabasz scores for variational quantum kernels and observed severe optimization failure attributed to this insensitivity.
+
+To keep discrete assignments completely outside the differentiation path, our loss operates directly on continuous kernel matrix entries $K_{ij}(\theta)$ and pairwise geometric distances without reclustering at each training epoch or accessing reference labels. This design permits differentiation through the kernel. The gradient magnitude still depends on the circuit and its parameters. We use Silhouette for evaluation only. We assess kernel adaptation using randomly initialized untrained controls and compare downstream clustering against classical clustering baselines. Table~\ref{tab:related-work} summarizes the positioning of \methodname\ relative to these classical and quantum baselines across task, label usage, training criterion, and kernel trainability.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison of \methodname\ with related classical and quantum kernel methods discussed in Section~\ref{sec:related_work}.}
+\label{tab:related-work}
+\TableFont
+\setlength{\tabcolsep}{5pt}
+\FitTable{%
+\begin{tabular}{lllll}
+\toprule
+Method / Work & Task & Label usage & Training criterion & Kernel trainability \\
+\midrule
+\texttt{UMKL} \cite{zhuang2011unsupervised} & Clustering & None & Reconstruction + distortion & Mixture weights over fixed kernels \\
+Hubregtsen et al. \cite{hubregtsen2022training} & Kernel alignment & Ground-truth labels & Kernel--target alignment & Trainable quantum embedding \\
+Slabbert et al. \cite{slabbert2026quantum} & Spectral clustering & Ground-truth (kernel selection) & Grid search on target alignment & Parameterized fidelity / neuromorphic \\
+Jaderberg et al. \cite{jaderberg2022self} & Representation learning & None (self-supervised) & Self-supervised objective & Trainable quantum encoder \\
+\texttt{SLIQ} \cite{silver2023sliq} & Image similarity & Unlabeled / label-informed & Image-similarity objective & Trainable quantum network \\
+\texttt{QUSL} \cite{yu2024qusl} & Image similarity & None & Triplet loss & Evolutionary architecture search \\
+Barbosa et al. \cite{barbosa2026fault} & One-class fault detection & Nominal-only & Downstream OC-SVM & Fixed quantum feature map \\
+Salehi et al. \cite{salehi2026unsupervised} & Clustering (DQC1) & None & Trace-based R\'enyi-2 entropy & DQC1 kernel evaluation \\
+Metz \cite{metz2022training} & Clustering & None & DB / CH validity indices & Trainable quantum kernel \\
+\midrule
+\methodname\ (this work) & Spectral clustering & None (evaluation only) & Continuous distortion (+ reconstruction) & Trainable quantum fidelity kernel \\
+\bottomrule
+\end{tabular}}
+\end{table}

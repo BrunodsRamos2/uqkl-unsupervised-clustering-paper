@@ -1,0 +1,29 @@
+\begin{table}[!tbp]
+\centering
+\caption{Mean ARI over 30 paired seeds comparing \texttt{UQKL-Geo/Euc}, \texttt{MLP(RBF)-Euc/Geo}, and \texttt{Untrained MLP}. Trained models share inputs, geometry, loss and training rules. Bold indicates the highest mean ARI per dataset.}
+\label{tab:matched-mlp}
+\TableFont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr}
+\toprule
+Dataset & \texttt{UQKL-Euc} & \texttt{MLP(RBF)-Euc} & \texttt{UQKL-Geo} & \texttt{MLP(RBF)-Geo} & \texttt{Untrained MLP} \\
+\midrule
+Moons & 0.552 & 0.487 & \textbf{0.916} & 0.498 & 0.320 \\
+Circles & -0.004 & -0.005 & \textbf{0.933} & -0.005 & 0.011 \\
+Blobs & 0.883 & 0.831 & \textbf{0.885} & 0.816 & 0.724 \\
+Three Circles & 0.222 & 0.202 & \textbf{0.399} & 0.212 & 0.112 \\
+Pinwheel & \textbf{0.755} & 0.412 & 0.655 & 0.452 & 0.490 \\
+Varied & \textbf{0.757} & 0.687 & 0.753 & 0.673 & 0.643 \\
+Iris & 0.714 & 0.839 & 0.720 & \textbf{0.860} & 0.477 \\
+Wine & \textbf{0.816} & 0.694 & 0.811 & 0.662 & 0.568 \\
+Breast Cancer & 0.384 & 0.399 & 0.439 & \textbf{0.465} & 0.322 \\
+Digits & 0.386 & 0.236 & \textbf{0.393} & 0.230 & 0.305 \\
+Sonar & \textbf{0.033} & 0.001 & 0.024 & 0.002 & 0.016 \\
+Vehicle & 0.087 & 0.075 & \textbf{0.089} & 0.076 & 0.075 \\
+Glass & \textbf{0.208} & 0.180 & 0.202 & 0.175 & 0.192 \\
+Ecoli & \textbf{0.401} & 0.307 & 0.395 & 0.317 & 0.383 \\
+Ionosphere & \textbf{0.130} & 0.023 & 0.120 & 0.018 & 0.033 \\
+Parkinsons & \textbf{0.236} & 0.123 & 0.200 & 0.095 & 0.067 \\
+\bottomrule
+\end{tabular*}
+\end{table}

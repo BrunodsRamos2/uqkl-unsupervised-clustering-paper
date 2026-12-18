@@ -1,0 +1,120 @@
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{caption}
+\DeclareCaptionFont{compact}{\fontsize{9.5}{11}\selectfont}
+\captionsetup{font=compact,labelfont=bf,skip=5pt}
+% Compact floats; keep the preprint body at 12 pt.
+\newcommand{\TableFont}{\fontsize{9.5}{11}\selectfont\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.03}}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\usepackage[hyphens]{url}
+\setlength{\emergencystretch}{3em}
+\newcommand{\FloatBarrier}{\clearpage}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+
+% Fit wide tables to the text width without enlarging narrower tables.
+\newsavebox{\tablefitbox}
+\newcommand{\FitTable}[1]{%
+  \sbox{\tablefitbox}{#1}%
+  \ifdim\wd\tablefitbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\tablefitbox}}%
+  \else
+    \usebox{\tablefitbox}%
+  \fi
+}
+
+\newcommand{\methodname}{\texttt{UQKL}}
+\newcommand{\methodeuc}{\texttt{UQKL-Euc}}
+\newcommand{\methodgeo}{\texttt{UQKL-Geo}}
+
+% Float placement optimization to ensure document continuity
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+
+% Suppress the title-page footer
+\makeatletter
+\def\ps@pprintTitle{%
+  \let\@oddhead\@empty
+  \let\@evenhead\@empty
+  \def\@oddfoot{}%
+  \let\@evenfoot\@oddfoot}
+\makeatother
+
+\journal{Neurocomputing}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Unsupervised Learning of Quantum Fidelity Kernels for Spectral Clustering}
+
+\author[cin]{Bruno D. S. Ramos\corref{cor1}}
+\ead{bsr@cin.ufpe.br}
+\cortext[cor1]{Corresponding author}
+
+\author[cin]{Fernando M. de Paula Neto}
+
+\author[cin]{Francisco de A. T. de Carvalho}
+
+\affiliation[cin]{organization={Centro de Inform{\'a}tica, Universidade Federal de Pernambuco (CIn/UFPE)},
+            addressline={Av. Jornalista An{\'i}bal Fernandes, s/n, Cidade Universit{\'a}ria}, 
+            city={Recife},
+            postcode={50740-560},
+            state={PE},
+            country={Brazil}}
+
+\begin{abstract}
+Clustering unlabeled data is challenging because it requires identifying patterns that distinguish groups without knowing which group each observation belongs to. In kernel clustering, partition quality depends critically on the chosen distance or similarity matrix, whose suitability varies with the structure of the data. Learning these similarities from the observations allows them to adapt to the problem, but requires a training criterion that does not depend on class labels. We propose Unsupervised Quantum Kernel Learning (\texttt{UQKL}), a label-free kernel clustering method that trains parameterized quantum circuits to construct a data-adapted similarity kernel for spectral clustering. The training objective penalizes high similarity between distant observations and optionally includes a local reconstruction term. We investigate two variants: \texttt{UQKL-Euc}, based on Euclidean distances, and \texttt{UQKL-Geo}, based on geodesic distances in neighborhood graphs. We evaluate the method in ideal simulation on 16 datasets with 30 paired random seeds, including comparisons with five classical methods and analyses of the effects of training and individual loss components. Unsupervised training provides statistically significant gains over random initialization on several datasets. Among the seven methods evaluated, \texttt{UQKL-Geo} achieves the second-highest macro mean adjusted Rand index (ARI) ($0.496$) and third-best mean rank ($3.688$), while \texttt{UQKL-Euc} achieves the highest mean ARI on Sonar and Glass and \texttt{UQKL-Geo} on Vehicle; within-dataset Wilcoxon TOST tests ($\Delta = \pm 0.05$ ARI, Holm-corrected) further confirm statistical equivalence or superiority against each dataset's best classical baseline on 5 of 16 datasets for both variants. On non-convex manifolds such as Circles and Moons, \texttt{UQKL-Geo} reaches mean ARIs of 0.933 and 0.916---approaching graph-based classical baselines such as \texttt{Spectral-Geo} (0.980 and 0.934) and \texttt{UMKL} (1.000), whereas \texttt{UQKL-Euc} remains at $-0.004$ and 0.552. We also train an \texttt{MLP(RBF)} model using the same unsupervised loss function as \texttt{UQKL} and apply spectral clustering to its kernel. Under the default training settings, \texttt{UQKL} outperforms \texttt{MLP(RBF)} on 14 of 16 datasets, achieving mean ARI gains of 0.067 for the Euclidean formulation and 0.149 for the geodesic formulation. Both gains are statistically significant after Holm correction. The overall seven-method comparison shows no statistically significant difference, and adding local reconstruction provides no consistent additional clustering gains after statistical correction. These results demonstrate that quantum fidelity kernels can be trained using only the geometry of unlabeled data and that this training can improve subsequent kernel-based spectral clustering on both synthetic and real datasets.
+
+
+--- SUGESTÃO ---
+
+In kernel clustering, partition quality depends critically on the pairwise similarity matrix, yet adapting quantum fidelity kernels without ground-truth labels requires continuous objectives that avoid discrete cluster assignments during optimization. We propose Unsupervised Quantum Kernel Learning (\texttt{UQKL}), a label-free kernel clustering method that trains parameterized quantum circuits via gradient descent using a global geometric distortion penalty and optional local reconstruction to construct affinity matrices for spectral clustering. Two variants are investigated: \texttt{UQKL-Euc} (Euclidean distances) and \texttt{UQKL-Geo} (graph-geodesic distances). Evaluated in ideal simulation across 16 datasets and 30 paired seeds against five classical baselines, \texttt{UQKL-Geo} achieves the second-highest macro mean ARI ($0.496$) and third-best mean rank ($3.688$), while \texttt{UQKL-Euc} leads on Sonar and Glass and \texttt{UQKL-Geo} on Vehicle. Within-dataset Wilcoxon TOST tests ($\Delta = \pm 0.05$ ARI, Holm-corrected) confirm statistical equivalence or superiority against each dataset's best classical baseline on 5 of 16 datasets for both variants, and \texttt{UQKL-Geo} resolves non-convex manifolds such as Circles ($0.933$) and Moons ($0.916$). Under the shared geometric loss, \texttt{UQKL} outperforms a matched-objective \texttt{MLP(RBF)} control on 14 of 16 datasets, with significant mean ARI gains of $+0.067$ (Euclidean) and $+0.149$ (geodesic). Although the seven-method Friedman test shows no aggregate difference and local reconstruction adds no consistent ARI gain, these results demonstrate that geometry-driven quantum fidelity kernels compete with leading classical methods for unsupervised kernel clustering.
+\end{abstract}
+
+\begin{keyword}
+Quantum kernels \sep Unsupervised kernel learning \sep Geometric objectives \sep Variational circuits
+\end{keyword}
+
+\end{frontmatter}
+
+%% Main body sections
+\input{sections/1_introduction}
+\input{sections/2_related_work}
+\input{sections/3_methodology}
+\input{sections/4_experimental_setup}
+\input{sections/5_results}
+\input{sections/6_discussion}
+\input{sections/7_conclusion}
+
+\FloatBarrier
+\appendix
+\section{Additional paired inference}
+\label{app:paired-inference}
+The tables below retain the complete primary benchmark family and component-ablation family. NMI, internal indices, reference controls and all per-run diagnostics are retained in the accompanying analysis artifacts.
+\input{tables/current_benchmark_contrasts.tex}
+\input{tables/current_ablation_contrasts.tex}
+\FloatBarrier
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

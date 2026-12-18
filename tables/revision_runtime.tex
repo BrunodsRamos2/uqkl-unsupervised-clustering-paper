@@ -1,0 +1,37 @@
+\begin{table}[htbp]
+\centering
+\caption{Same-host computational cost and clustering quality across five random seeds (one thread). Median times (seconds), median update counts, and mean ARI comparing \texttt{UQKL-Euc/Geo} and the \texttt{MLP(RBF)-Euc/Geo} neural feature-map control. Pipeline: fixed geometry, iterative training, and downstream spectral clustering. Bold indicates the lowest displayed time or highest displayed ARI per dataset.}
+\label{tab:runtime-control}
+\TableFont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr}
+\toprule
+Dataset & Model & Train (s) & Pipeline (s) & Updates & ARI \\
+\midrule
+Breast Cancer & \texttt{MLP(RBF)-Euc} & \textbf{0.021} & \textbf{0.037} & 37 & 0.383 \\
+Breast Cancer & \texttt{MLP(RBF)-Geo} & \textbf{0.021} & 0.040 & 37 & \textbf{0.398} \\
+Breast Cancer & \texttt{UQKL-Euc} & 0.335 & 0.352 & 27 & 0.220 \\
+Breast Cancer & \texttt{UQKL-Geo} & 0.334 & 0.382 & 27 & 0.256 \\
+\addlinespace
+Circles & \texttt{MLP(RBF)-Euc} & \textbf{0.023} & \textbf{0.039} & 43 & -0.004 \\
+Circles & \texttt{MLP(RBF)-Geo} & 0.026 & 0.043 & 48 & -0.005 \\
+Circles & \texttt{UQKL-Euc} & 0.478 & 0.494 & 90 & -0.004 \\
+Circles & \texttt{UQKL-Geo} & 0.837 & 0.853 & 159 & \textbf{0.799} \\
+\addlinespace
+Digits & \texttt{MLP(RBF)-Euc} & \textbf{0.021} & \textbf{0.040} & 37 & 0.283 \\
+Digits & \texttt{MLP(RBF)-Geo} & 0.022 & 0.043 & 38 & 0.291 \\
+Digits & \texttt{UQKL-Euc} & 0.348 & 0.370 & 27 & 0.344 \\
+Digits & \texttt{UQKL-Geo} & 0.335 & 0.358 & 27 & \textbf{0.397} \\
+\addlinespace
+Moons & \texttt{MLP(RBF)-Euc} & \textbf{0.024} & \textbf{0.040} & 43 & 0.505 \\
+Moons & \texttt{MLP(RBF)-Geo} & 0.025 & 0.041 & 46 & 0.511 \\
+Moons & \texttt{UQKL-Euc} & 0.464 & 0.480 & 88 & 0.532 \\
+Moons & \texttt{UQKL-Geo} & 0.652 & 0.669 & 123 & \textbf{0.883} \\
+\addlinespace
+Wine & \texttt{MLP(RBF)-Euc} & \textbf{0.018} & \textbf{0.034} & 38 & 0.676 \\
+Wine & \texttt{MLP(RBF)-Geo} & \textbf{0.018} & 0.036 & 37 & 0.633 \\
+Wine & \texttt{UQKL-Euc} & 0.328 & 0.344 & 27 & \textbf{0.852} \\
+Wine & \texttt{UQKL-Geo} & 0.327 & 0.346 & 27 & 0.836 \\
+\bottomrule
+\end{tabular*}
+\end{table}

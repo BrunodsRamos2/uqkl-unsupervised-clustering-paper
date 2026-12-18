@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\caption{Geometric and kernel comparison between combined objective ($\text{Full} = J_{\rm rec} + J_{\rm dist}$) and distortion alone ($\text{\texttt{Dist Only}} = J_{\rm dist}$) across 30 paired seeds. $\Delta$ ARI: clustering quality difference ($\text{Full} - \text{\texttt{Dist Only}}$); $\Delta R$: reconstruction-loss difference; $\Delta O$: difference in neighborhood overlap ($b=5$); $d_K=\|K_{\rm Full}-K_{\rm Dist}\|_F/\|K_{\rm Dist}\|_F$: relative Frobenius difference between the learned kernel matrices. This diagnostic measures the internal geometric impact of adding local reconstruction.}
+\label{tab:ablation-kernel}
+\TableFont
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr}
+\toprule
+Dataset & Geometry & $\Delta$ ARI & $\Delta R$ & $\Delta O$ & $d_K$ \\
+\midrule
+Breast Cancer & Euclidean & +0.078 & -0.00637 & -0.0012 & 0.180 \\
+Breast Cancer & Geodesic & +0.112 & -0.00684 & +0.0089 & 0.181 \\
+Circles & Euclidean & +0.000 & -0.00000 & -0.0025 & 0.013 \\
+Circles & Geodesic & -0.000 & -0.00000 & +0.0016 & 0.051 \\
+Digits & Euclidean & -0.007 & -0.00102 & +0.0018 & 0.121 \\
+Digits & Geodesic & +0.001 & -0.00127 & +0.0033 & 0.150 \\
+Moons & Euclidean & -0.002 & -0.00000 & -0.0018 & 0.013 \\
+Moons & Geodesic & +0.000 & -0.00000 & +0.0000 & 0.006 \\
+Wine & Euclidean & -0.001 & -0.00107 & +0.0075 & 0.097 \\
+Wine & Geodesic & +0.003 & -0.00095 & +0.0061 & 0.090 \\
+\bottomrule
+\end{tabular*}
+\end{table}
